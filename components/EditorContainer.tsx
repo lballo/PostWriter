@@ -15,6 +15,7 @@ import EmojiPanel from '@/components/EmojiPanel'
 import SavedBlocks from '@/components/SavedBlocks'
 import Checklist from '@/components/Checklist'
 import AIPanel from '@/components/AIPanel'
+import { tiptapJsonToUnicodeText } from '@/lib/tiptapToUnicode'
 
 export type Platform = 'linkedin' | 'facebook'
 
@@ -67,6 +68,20 @@ export default function EditorContainer() {
 
     await navigator.clipboard.writeText(text)
     alert(`Contenu copié en format ${format === 'plain' ? 'texte brut' : format}!`)
+  }
+
+  const handleCopyUnicode = async () => {
+    if (!editor) return
+
+    try {
+      const doc = editor.getJSON() as any
+      const unicodeText = tiptapJsonToUnicodeText(doc)
+      await navigator.clipboard.writeText(unicodeText)
+      alert('Contenu copié avec mise en forme Unicode (gras/italique préservés)!')
+    } catch (error) {
+      console.error('Error copying Unicode text:', error)
+      alert('Erreur lors de la copie Unicode')
+    }
   }
 
   const convertToPlatformFormat = (html: string, platform: Platform): string => {
@@ -159,6 +174,7 @@ export default function EditorContainer() {
               onCopyLinkedIn={() => handleCopy('linkedin')}
               onCopyFacebook={() => handleCopy('facebook')}
               onCopyPlain={() => handleCopy('plain')}
+              onCopyUnicode={handleCopyUnicode}
             />
           </div>
 

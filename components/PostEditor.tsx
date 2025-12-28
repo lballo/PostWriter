@@ -20,6 +20,7 @@ interface PostEditorProps {
   onCopyLinkedIn: () => void
   onCopyFacebook: () => void
   onCopyPlain: () => void
+  onCopyUnicode: () => void
 }
 
 export default function PostEditor({
@@ -35,6 +36,7 @@ export default function PostEditor({
   onCopyLinkedIn,
   onCopyFacebook,
   onCopyPlain,
+  onCopyUnicode,
 }: PostEditorProps) {
   if (!editor) {
     return <div className="bg-[var(--color-surface)] rounded-lg shadow-soft p-8 text-text">Chargement de l'éditeur...</div>
@@ -117,11 +119,20 @@ export default function PostEditor({
           </button>
           <div className="flex items-center gap-2">
             <button 
-              onClick={onCopyLinkedIn}
+              onClick={onCopyUnicode}
               className="px-4 py-2 bg-transparent text-text rounded-xl text-sm font-medium hover:bg-black/5 transition-colors flex items-center gap-2 border border-border"
+              title="Copier avec mise en forme Unicode (gras/italique)"
             >
               <Copy className="w-4 h-4" strokeWidth={1.5} />
-              Copier
+              Copier (Unicode)
+            </button>
+            <button 
+              onClick={onCopyPlain}
+              className="px-4 py-2 bg-transparent text-text rounded-xl text-sm font-medium hover:bg-black/5 transition-colors flex items-center gap-2 border border-border"
+              title="Copier en texte brut"
+            >
+              <Copy className="w-4 h-4" strokeWidth={1.5} />
+              Copier (texte brut)
             </button>
             <button className="px-4 py-2 bg-[var(--color-accent)] text-[var(--color-surface)] rounded-xl text-sm font-medium hover:bg-[var(--color-accent-hover)] transition-colors flex items-center gap-2">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
